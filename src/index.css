@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #022493;
+  --color-cyan: #0092c8;
+  --color-gold: #e5bb43;
+  --color-warm-gold: #d19836;
+  --color-midnight: #0b1530;
+  --color-cloud: #f7f8fc;
+  --color-ink: #0b1530;
+  --color-white: #ffffff;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-media: 2rem;
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-midnight font-sans text-ink antialiased;
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 45%, transparent);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .site-shell {
+    @apply relative min-h-screen w-full overflow-x-clip bg-midnight;
+  }
+
+  .content-width {
+    @apply mx-auto w-full max-w-[1600px];
+  }
+
+  .eyebrow {
+    @apply text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-[0.8rem];
+  }
+
+  .eyebrow-dark {
+    @apply text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-royal sm:text-[0.8rem];
+  }
+
+  .display {
+    @apply font-extrabold leading-[1.02] tracking-[-0.03em] text-balance;
+  }
+
+  .section-heading {
+    @apply font-extrabold leading-[1.02] tracking-[-0.03em] text-balance text-[clamp(2.15rem,4.2vw,3.75rem)] text-midnight;
+  }
+
+  .section-copy {
+    @apply text-base leading-relaxed text-ink/75 sm:text-lg sm:leading-relaxed;
+  }
+
+  .section-pad {
+    @apply px-5 py-20 sm:px-8 md:px-12 lg:px-16 lg:py-[7.5rem];
+  }
+
+  .media-frame {
+    @apply overflow-hidden rounded-[2rem];
+  }
+
+  .btn-primary {
+    @apply inline-flex h-12 min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-[0.9375rem] font-semibold text-midnight shadow-[0_10px_28px_rgba(225,187,67,0.22)] transition duration-300 hover:bg-warm-gold hover:shadow-[0_12px_32px_rgba(209,152,54,0.28)];
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-12 min-h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-white/5 px-7 text-[0.9375rem] font-semibold text-white backdrop-blur-[2px] transition duration-300 hover:border-gold hover:bg-gold/10 hover:text-gold;
+  }
+
+  .btn-navy {
+    @apply inline-flex h-12 min-h-12 items-center justify-center gap-2 rounded-full bg-royal px-7 text-[0.9375rem] font-semibold text-white transition duration-300 hover:bg-cyan;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-midnight/15 bg-cloud px-4 py-3.5 text-[0.9375rem] text-ink outline-none transition placeholder:text-ink/45 focus:border-royal focus:bg-white focus:ring-2 focus:ring-cyan/30;
+  }
+
+  .field-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+
+  .label {
+    @apply mb-2.5 block text-[0.9375rem] font-medium text-midnight;
+  }
+
+  .brand-gradient {
+    background: linear-gradient(135deg, #022493 0%, #0092c8 100%);
+  }
+
+  /* Deep navy → royal → restrained cyan tip */
+  .brand-gradient-soft {
+    background:
+      radial-gradient(ellipse 70% 55% at 85% 15%, rgba(0, 146, 200, 0.28) 0%, transparent 55%),
+      linear-gradient(155deg, #0b1530 0%, #0f1c4a 38%, #022493 68%, #045a9a 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .reveal {
+    will-change: transform, opacity;
+  }
+}
