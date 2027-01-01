@@ -61,7 +61,7 @@ export function Intro() {
           <img
             src="/logo.png"
             alt="Winsora Trading"
-            className="reveal mb-8 h-28 w-auto max-w-[240px] object-contain object-left sm:mb-10 sm:h-32 sm:max-w-[280px] lg:h-36 lg:max-w-[320px]"
+            className="reveal mb-8 h-auto w-[148px] max-w-full object-contain object-left sm:mb-10 sm:w-[176px] lg:w-[204px]"
           />
           <p className="reveal eyebrow-dark mb-4">Who We Are</p>
           <h2 className="reveal section-heading">
