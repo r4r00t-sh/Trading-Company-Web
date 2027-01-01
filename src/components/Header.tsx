@@ -94,7 +94,7 @@ export function Header() {
             <img
               src="/logo-stacked.png"
               alt="Winsora Trading"
-              className="h-9 w-auto max-w-[150px] object-contain object-left sm:h-10 sm:max-w-[170px] lg:h-11 lg:max-w-[190px]"
+              className="h-10 w-auto max-w-[168px] object-contain object-left sm:h-11 sm:max-w-[190px] lg:h-12 lg:max-w-[220px]"
             />
             <span className="sr-only">Winsora Trading</span>
           </a>

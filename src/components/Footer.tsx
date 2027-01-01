@@ -10,12 +10,13 @@ export function Footer() {
       <div className="section-pad pb-12">
         <div className="content-width grid gap-12 lg:grid-cols-12 lg:gap-14 lg:items-start">
           <div className="lg:col-span-4">
-            <img
-              src="/logo.png"
-              alt="Winsora Trading"
-              className="h-16 w-auto object-contain"
-              style={{ mixBlendMode: 'screen' }}
-            />
+            <div className="inline-flex max-w-full rounded-[1.15rem] bg-white px-3.5 py-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.18)]">
+              <img
+                src="/logo-stacked.png"
+                alt="Winsora Trading"
+                className="h-[4.75rem] w-auto max-w-full object-contain sm:h-[5.25rem]"
+              />
+            </div>
             <p className="mt-5 text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-gold">
               {brand.tagline}
             </p>
